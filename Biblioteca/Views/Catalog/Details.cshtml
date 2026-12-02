@@ -1,0 +1,16 @@
+@model Book
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1>Detaliile cărții</h1>
+
+<dl>
+    <dt>Titlu</dt>
+    <dd>@Model.Title</dd>
+    <dt>Autor</dt>
+    <dd>@Model.Author?.FullName</dd>
+    <dt>Preț</dt>
+    <dd>@Model.Price lei</dd>
+</dl>

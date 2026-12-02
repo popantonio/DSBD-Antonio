@@ -1,0 +1,35 @@
+using Biblioteca.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Biblioteca.Controllers;
+
+public class CatalogController : Controller
+{
+    private static readonly IReadOnlyList<Book> _books =
+    [
+        new() { ID = 1, Title = "Ion", Author = new() { FirstName = "Liviu", LastName = "Rebreanu" }, Price = 39.90m },
+        new() { ID = 2, Title = "Baltagul", Author = new() { FirstName = "Mihail", LastName = "Sadoveanu" }, Price = 29.50m },
+        new() { ID = 3, Title = "Enigma Otiliei", Author = new() { FirstName = "George", LastName = "Călinescu" }, Price = 45.00m },
+        new() { ID = 4, Title = "Pădurea spânzuraților", Author = new() { FirstName = "Liviu", LastName = "Rebreanu" }, Price = 42.00m },
+        new() { ID = 5, Title = "Maitreyi", Author = new() { FirstName = "Mircea", LastName = "Eliade" }, Price = 35.00m },
+    ];
+
+    public IActionResult Index() => View(_books);
+
+    [HttpGet("Catalog/Details/{id:int}")]
+    [HttpGet("carti/{id:int}")]
+    public IActionResult Details(int id)
+    {
+        var book = _books.FirstOrDefault(b => b.ID == id);
+        if (book is null)
+        {
+            return NotFound();
+        }
+
+        return View(book);
+    }
+
+    [HttpGet("carti/autor/{name}")]
+    public IActionResult ByAuthor(string name) =>
+        View("Index", _books.Where(b => b.Author?.FullName.Contains(name, StringComparison.OrdinalIgnoreCase) == true));
+}
