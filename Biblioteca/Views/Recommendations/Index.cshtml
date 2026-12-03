@@ -1,0 +1,26 @@
+@model RecommendationsViewModel
+@{
+    ViewData["Title"] = "Recomandări";
+}
+
+<h1>Recomandări pentru cititorul @Model.UserId</h1>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <label for="userId" class="form-label">ID cititor</label>
+    <input id="userId" name="userId" type="number" min="1" required value="@Model.UserId" />
+    <button class="btn btn-primary btn-sm" type="submit">Arată recomandările</button>
+</form>
+
+@if (Model.Books.Count == 0)
+{
+    <p>Nicio recomandare disponibilă. Modelul are nevoie de evaluări anterioare pentru acest cititor și pentru cărțile din catalog.</p>
+}
+else
+{
+    <ol>
+        @foreach (var book in Model.Books)
+        {
+            <li>@book.Title <small class="text-muted">(scor estimat @book.Score.ToString("0.00"))</small></li>
+        }
+    </ol>
+}

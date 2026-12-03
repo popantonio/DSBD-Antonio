@@ -1,9 +1,11 @@
 using System.ComponentModel.DataAnnotations;
 using Biblioteca.Api;
 using Biblioteca.Data;
+using Biblioteca.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
+using Microsoft.Extensions.ML;
 using OllamaSharp;
 using Scalar.AspNetCore;
 
@@ -16,6 +18,10 @@ builder.Services.AddDbContext<LibraryContext>(options =>
     options.UseSqlServer(connectionString));
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddPredictionEnginePool<BookRating, BookRatingPrediction>()
+    .FromFile(modelName: "BookRecommender",
+        filePath: Path.Combine(AppContext.BaseDirectory, "MLModels", "BookRecommender.zip"),
+        watchForChanges: true);
 builder.Services.AddValidation();
 builder.Services.AddOpenApi();
 builder.Services.AddChatClient(_ => new OllamaApiClient(
